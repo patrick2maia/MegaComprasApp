@@ -20,28 +20,35 @@ class MainActivity : ComponentActivity() {
         setContent {
             MegaComprasTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Patrick",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                    Titulo(modifier = Modifier.padding(innerPadding))
                 }
             }
         }
     }
 }
-
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
     Text(
-        text = "Oi $name!",
+        text = "Olá $name!",
         modifier = modifier
     )
 }
-
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
     MegaComprasTheme {
         Greeting("Android")
+    }
+}
+@Composable
+fun Titulo(modifier: Modifier = Modifier) {
+    Text(text = "Lista de Compras", modifier = modifier)
+}
+
+@Preview
+@Composable
+private fun TituloPreview() {
+    MegaComprasTheme {
+        Titulo()
     }
 }
